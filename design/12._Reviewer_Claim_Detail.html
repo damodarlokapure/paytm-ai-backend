@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLM-1001 — Reviewer Claim Detail — BizKavach</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="37d83040f6584fe7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paytm-cyan': '#00BAF2',
+        'paytm-navy': '#002970',
+        'light-cyan': '#E0F5FD',
+        'primary': '#00BAF2',
+        'on-primary': '#002970',
+        'primary-container': '#E0F5FD',
+        'on-primary-container': '#002970',
+        'secondary': '#002970',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002970',
+        'surface': '#FFFFFF',
+        'surface-canvas': '#F7F9FC',
+        'surface-subtle': '#ECF1F6',
+        'on-surface': '#101010',
+        'on-surface-secondary': '#505050',
+        'on-surface-muted': '#707070',
+        'outline': '#DEDEDE',
+        'outline-strong': '#C2C7CC',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E7F8F0',
+        'on-success-container': '#005232',
+        'warning': '#F5A623',
+        'on-warning': '#291800',
+        'warning-container': '#FFF7E6',
+        'on-warning-container': '#633F00',
+        'error': '#D94B4B',
+        'on-error': '#121212',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8E121C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'figure': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'figure-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'figure-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="bg-surface border-b border-outline px-2xl py-md flex items-center justify-between gap-lg sticky top-0 z-20">
+      <div class="flex items-center gap-lg">
+        <a href="../11-reviewer-queue/ReviewerQueue.html" class="inline-flex items-center gap-xs px-md py-xs rounded bg-surface-subtle text-secondary font-label text-label-md hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back to queue</span>
+        </a>
+        <div class="h-6 w-px bg-outline"></div>
+        <div class="flex items-center gap-md">
+          <h1 class="font-headline text-title-lg text-secondary tabular-nums" data-design-text-token="title-lg">CLM-1001</h1>
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ramesh General Stores</span>
+          <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">· Water Damage</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-md">
+        <span id="reviewer-status-badge" class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Under Review</span>
+      </div>
+    </header>
+
+    <!-- Three-Column Workspace -->
+    <main class="flex-1 p-2xl grid grid-cols-12 gap-xl items-start">
+
+      <!-- LEFT COLUMN: Merchant & Incident Details (3 cols) -->
+      <section class="col-span-3 bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+        <h2 class="font-title text-title-md text-secondary border-b border-outline pb-sm" data-design-text-token="title-md">Merchant &amp; incident details</h2>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Merchant</p>
+            <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Ramesh General Stores</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Category</p>
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Kirana Store</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Location</p>
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Goa, India</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Stock value</p>
+            <p class="font-title text-title-sm text-secondary tabular-nums" data-design-text-token="title-sm">₹2,80,000</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Employees</p>
+            <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">1 helper</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Incident date</p>
+            <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">18 Dec 2026</p>
+          </div>
+        </div>
+
+        <div class="pt-sm border-t border-outline">
+          <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Equipment</p>
+          <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">2 Freezers, 1 Billing Machine</p>
+        </div>
+
+        <div class="pt-sm border-t border-outline">
+          <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Selected protection modules</p>
+          <div class="flex flex-wrap gap-xs mt-xs">
+            <span class="px-sm py-xs rounded-full bg-surface-subtle text-secondary font-label text-label-sm">Stock</span>
+            <span class="px-sm py-xs rounded-full bg-surface-subtle text-secondary font-label text-label-sm">Shop</span>
+            <span class="px-sm py-xs rounded-full bg-surface-subtle text-secondary font-label text-label-sm">Devices</span>
+          </div>
+        </div>
+
+        <div class="pt-sm border-t border-outline">
+          <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Merchant&#39;s original description</p>
+          <p class="font-body text-body-sm text-on-surface-secondary bg-surface-canvas p-sm rounded border border-outline mt-xs" data-design-text-token="body-sm">
+            &#34;Heavy rain entered the shop and damaged some rice bags and other stock.&#34;
+          </p>
+        </div>
+
+        <div class="pt-sm border-t border-outline">
+          <p class="font-label text-label-sm text-on-surface-muted mb-xs" data-design-text-token="label-sm">Claim timeline</p>
+          <ul class="flex flex-col gap-xs text-body-sm text-on-surface-secondary">
+            <li>18 Dec 2026 — Claim submitted</li>
+            <li>18 Dec 2026 — Evidence organized</li>
+            <li>18 Dec 2026 — Assigned for review</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CENTRE COLUMN: Original Evidence Viewer (5 cols) -->
+      <section class="col-span-5 bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between border-b border-outline pb-sm">
+          <h2 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Original evidence viewer</h2>
+          <span class="px-sm py-xs rounded-full bg-surface-subtle text-on-surface-secondary font-label text-label-sm" data-design-text-token="label-sm">Unaltered source files</span>
+        </div>
+
+        <!-- Active Evidence Display -->
+        <div class="rounded-lg border border-outline bg-surface-canvas overflow-hidden">
+          <img id="active-evidence-img" src="https://lh3.googleusercontent.com/aida/ALJJyrC8jthVJRGA57BOeChtUQFrlgWTfSiaRyjR6zYz9SIgvSx2e1KFnD6_zh_Hv-LyvBqRLPpNsAdd2UJmrXUgf-KyDd6Oz9cffp3ZObxEBf9uPniRGJmWYAx76KcSepVk9o6Lbcq3mujxhvNX7eiIGW-FYUlNLm_hQ6Zr-u5O-yHN6On-dDgKqIOUNBCRFdwLYsIrtjWLz77xWNgKBpA5XRN_9uRzO4trvG4cuzDla3_pNx-8DiGDZV_IUqczSg" alt="Photo 2: Water-damaged rice bags" class="w-full h-72 object-cover" data-stitch-original-src="13c518af6ab48132===../../images/damage_rice_bags_2.jpg">
+          <div class="p-md bg-surface border-t border-outline flex items-center justify-between">
+            <div>
+              <p id="active-evidence-title" class="font-title text-title-sm text-secondary" data-design-text-token="title-sm">Photo 2 — Damaged rice bags</p>
+              <p id="active-evidence-meta" class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Original damage photo · Uploaded 18 Dec 2026</p>
+            </div>
+            <span id="active-evidence-tag" class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Original photo</span>
+          </div>
+        </div>
+
+        <!-- Evidence File Switcher -->
+        <div class="grid grid-cols-3 gap-sm">
+          <button type="button" data-src="https://lh3.googleusercontent.com/aida/ALJJyrCj_F1ZCcNQh0QzpfKnhdVJyc7_1NLnp7fZM8_uIRtH7ohhcr1KU_ebtqWfs-13mp_O-av8SBvAvIY-_2yZT-rESLE8ZnPWxgfC435k9X0jsBivMebJcARCvtDTyI_9Yfsqm7JgK-2Lww9ttl3JxxT1KnsdUn9cxxsMIqHYsQ2Fulws186fjzmrmbeayhg9RIsyltkjRiB4gsaDZ__2ILDcIgWpUU_lJ_zQVzVyJiB9bVeklRhmrCkTSqfezA" data-title="Photo 1 — Shop floor water" data-meta="Original damage photo · 18 Dec 2026" data-tag="Original photo" class="evidence-tab p-sm rounded border border-outline bg-surface-canvas text-left hover:border-primary" data-stitch-original-data-src="9f301812ae9a4bed===../../images/damage_rice_bags_1.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCj_F1ZCcNQh0QzpfKnhdVJyc7_1NLnp7fZM8_uIRtH7ohhcr1KU_ebtqWfs-13mp_O-av8SBvAvIY-_2yZT-rESLE8ZnPWxgfC435k9X0jsBivMebJcARCvtDTyI_9Yfsqm7JgK-2Lww9ttl3JxxT1KnsdUn9cxxsMIqHYsQ2Fulws186fjzmrmbeayhg9RIsyltkjRiB4gsaDZ__2ILDcIgWpUU_lJ_zQVzVyJiB9bVeklRhmrCkTSqfezA" alt="Photo 1" class="w-full h-16 object-cover rounded mb-xs" data-stitch-original-src="9f301812ae9a4bed===../../images/damage_rice_bags_1.jpg">
+            <p class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Photo 1</p>
+          </button>
+
+          <button type="button" data-src="https://lh3.googleusercontent.com/aida/ALJJyrC8jthVJRGA57BOeChtUQFrlgWTfSiaRyjR6zYz9SIgvSx2e1KFnD6_zh_Hv-LyvBqRLPpNsAdd2UJmrXUgf-KyDd6Oz9cffp3ZObxEBf9uPniRGJmWYAx76KcSepVk9o6Lbcq3mujxhvNX7eiIGW-FYUlNLm_hQ6Zr-u5O-yHN6On-dDgKqIOUNBCRFdwLYsIrtjWLz77xWNgKBpA5XRN_9uRzO4trvG4cuzDla3_pNx-8DiGDZV_IUqczSg" data-title="Photo 2 — Damaged rice bags" data-meta="Original damage photo · 18 Dec 2026" data-tag="Original photo" class="evidence-tab p-sm rounded border-2 border-primary bg-primary-container/20 text-left" data-stitch-original-data-src="13c518af6ab48132===../../images/damage_rice_bags_2.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8jthVJRGA57BOeChtUQFrlgWTfSiaRyjR6zYz9SIgvSx2e1KFnD6_zh_Hv-LyvBqRLPpNsAdd2UJmrXUgf-KyDd6Oz9cffp3ZObxEBf9uPniRGJmWYAx76KcSepVk9o6Lbcq3mujxhvNX7eiIGW-FYUlNLm_hQ6Zr-u5O-yHN6On-dDgKqIOUNBCRFdwLYsIrtjWLz77xWNgKBpA5XRN_9uRzO4trvG4cuzDla3_pNx-8DiGDZV_IUqczSg" alt="Photo 2" class="w-full h-16 object-cover rounded mb-xs" data-stitch-original-src="13c518af6ab48132===../../images/damage_rice_bags_2.jpg">
+            <p class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Photo 2</p>
+          </button>
+
+          <button type="button" data-src="https://lh3.googleusercontent.com/aida/ALJJyrBC2y-HQS3Q5Ab-HW-ztuuD9bn9zIh6hy2LN3jYLWgFaxKezYuuKDYdtr2YOCIed_yZ1zpoZkuwIczhHd8sLA5TQroKj1M6k_QT_-72TKB3y3GrbwYEAlg2byhu8wrZk3kly0mYbfL7NRDt08vhZPi80OGwvHiA3v2S7VKUnTVzxfns_eXDQnBzgTt5gi29s2_T9wNtksOmwlsYTdkvvLTSDT8v5PR_ZE5tFjLw9yXCetRJYGAfCqZDCvwC0GA" data-title="Bill #003 — ABC Wholesale" data-meta="Original purchase bill · 12 Dec 2026" data-tag="Original bill" class="evidence-tab p-sm rounded border border-outline bg-surface-canvas text-left hover:border-primary" data-stitch-original-data-src="350040e6ece33109===../../images/bill_abc_wholesale.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBC2y-HQS3Q5Ab-HW-ztuuD9bn9zIh6hy2LN3jYLWgFaxKezYuuKDYdtr2YOCIed_yZ1zpoZkuwIczhHd8sLA5TQroKj1M6k_QT_-72TKB3y3GrbwYEAlg2byhu8wrZk3kly0mYbfL7NRDt08vhZPi80OGwvHiA3v2S7VKUnTVzxfns_eXDQnBzgTt5gi29s2_T9wNtksOmwlsYTdkvvLTSDT8v5PR_ZE5tFjLw9yXCetRJYGAfCqZDCvwC0GA" alt="Bill #003" class="w-full h-16 object-cover rounded mb-xs" data-stitch-original-src="350040e6ece33109===../../images/bill_abc_wholesale.jpg">
+            <p class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Bill #003</p>
+          </button>
+        </div>
+
+        <!-- Merchant-Confirmed Extracted Info vs Original -->
+        <div class="bg-surface-canvas rounded border border-outline p-md flex flex-col gap-xs">
+          <p class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Merchant-confirmed bill extraction (Bill #003)</p>
+          <p class="font-body text-body-sm text-on-surface-secondary tabular-nums" data-design-text-token="body-sm">
+            ABC Wholesale · 12 Dec 2026 · Rice bags (20 × ₹1,200) = ₹24,000
+          </p>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: AI Claim Analysis (4 cols) -->
+      <section class="col-span-4 bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between border-b border-outline pb-sm">
+          <h2 class="font-title text-title-md text-secondary" data-design-text-token="title-md">AI-assisted claim analysis</h2>
+          <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">auto_awesome</span>
+        </div>
+
+        <!-- Mandatory Warning -->
+        <div class="bg-warning-container rounded border border-warning p-sm flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[18px] text-on-warning-container shrink-0" aria-hidden="true">warning</span>
+          <p class="font-label text-label-sm text-on-warning-container" data-design-text-token="label-sm">
+            AI-generated observations. Reviewer verification required.
+          </p>
+        </div>
+
+        <!-- Four Evidence Categories -->
+        <div class="flex flex-col gap-sm">
+          <div class="p-md rounded border border-outline bg-surface-canvas flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Photo-observed</span>
+              <button type="button" data-jump="photo2" class="jump-ref font-label text-label-sm text-secondary underline">Photo 2</button>
+            </div>
+            <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+              Water exposure and damaged packaging are visible in Photo 2.
+            </p>
+          </div>
+
+          <div class="p-md rounded border border-outline bg-surface-canvas flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Merchant-reported</span>
+              <span class="font-label text-label-sm text-on-surface-muted">Voice statement</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+              Merchant reports damage to six rice bags.
+            </p>
+          </div>
+
+          <div class="p-md rounded border border-outline bg-surface-canvas flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Document-supported</span>
+              <button type="button" data-jump="bill003" class="jump-ref font-label text-label-sm text-secondary underline">Bill #003</button>
+            </div>
+            <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+              Available purchase records include a rice purchase under Bill #003.
+            </p>
+          </div>
+
+          <div class="p-md rounded border border-warning bg-warning-container/40 flex flex-col gap-xs">
+            <div class="flex items-center justify-between">
+              <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Unverified / needs clarification</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+              No matching purchase document was found for six reported rice bags in currently available records.
+            </p>
+          </div>
+        </div>
+
+        <!-- Suggested Follow-Up -->
+        <div class="pt-sm border-t border-outline">
+          <p class="font-label text-label-sm text-secondary" data-design-text-token="label-sm">Suggested follow-up</p>
+          <p class="font-body text-body-sm text-on-surface-secondary mt-xs" data-design-text-token="body-sm">
+            Request the purchase bill for the remaining rice bags, if available.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Reviewer Action Panel (Human Decision Only) -->
+    <footer class="bg-surface border-t border-outline px-2xl py-lg sticky bottom-0 z-20">
+      <div class="grid grid-cols-12 gap-lg items-end">
+        <div class="col-span-6 flex flex-col gap-xs">
+          <label for="request-info-input" class="font-label text-label-md text-secondary" data-design-text-token="label-md">Request more information / Reviewer note</label>
+          <input id="request-info-input" type="text" value="Please upload the purchase bill for the remaining rice bags, if available." class="w-full min-h-[44px] px-md rounded bg-surface-canvas border border-outline-strong text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+        </div>
+
+        <div class="col-span-6 flex items-center justify-end gap-sm">
+          <button id="mark-review-btn" type="button" class="min-h-[44px] px-md rounded bg-surface border border-outline-strong text-secondary font-label text-label-md">
+            <span data-design-text-token="label-md">Mark as under review</span>
+          </button>
+          <button id="add-note-btn" type="button" class="min-h-[44px] px-md rounded bg-surface border border-outline-strong text-secondary font-label text-label-md">
+            <span data-design-text-token="label-md">Add reviewer note</span>
+          </button>
+          <button id="record-outcome-btn" type="button" class="min-h-[44px] px-md rounded bg-secondary text-on-secondary font-label text-label-md">
+            <span data-design-text-token="label-md">Record review outcome</span>
+          </button>
+          <button id="send-request-btn" type="button" class="min-h-[44px] px-lg rounded bg-primary text-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Send request to merchant</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mt-sm pt-sm border-t border-outline">
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Human reviewer remains in control. Final insurance decisions belong to the licensed insurer under applicable policy terms.
+        </p>
+        <p id="action-feedback" hidden class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">
+          Request sent to Ramesh General Stores. Status updated to Needs information.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var activeImg = document.getElementById('active-evidence-img');
+      var activeTitle = document.getElementById('active-evidence-title');
+      var activeMeta = document.getElementById('active-evidence-meta');
+      var activeTag = document.getElementById('active-evidence-tag');
+      var tabs = document.querySelectorAll('.evidence-tab');
+
+      function selectTab(tab) {
+        tabs.forEach(function (t) {
+          t.className = 'evidence-tab p-sm rounded border border-outline bg-surface-canvas text-left hover:border-primary';
+        });
+        tab.className = 'evidence-tab p-sm rounded border-2 border-primary bg-primary-container/20 text-left';
+        activeImg.src = tab.getAttribute('data-src');
+        activeTitle.textContent = tab.getAttribute('data-title');
+        activeMeta.textContent = tab.getAttribute('data-meta');
+        activeTag.textContent = tab.getAttribute('data-tag');
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () { selectTab(tab); });
+      });
+
+      document.querySelectorAll('.jump-ref').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-jump');
+          if (target === 'bill003' && tabs[2]) selectTab(tabs[2]);
+          if (target === 'photo2' && tabs[1]) selectTab(tabs[1]);
+        });
+      });
+
+      var badge = document.getElementById('reviewer-status-badge');
+      var feedback = document.getElementById('action-feedback');
+      document.getElementById('send-request-btn').addEventListener('click', function () {
+        badge.textContent = 'Needs information';
+        badge.className = 'px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md';
+        feedback.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

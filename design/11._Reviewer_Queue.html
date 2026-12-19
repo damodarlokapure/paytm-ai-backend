@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claims Queue — BizKavach Review Desk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="37d83040f6584fe7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paytm-cyan': '#00BAF2',
+        'paytm-navy': '#002970',
+        'light-cyan': '#E0F5FD',
+        'primary': '#00BAF2',
+        'on-primary': '#002970',
+        'primary-container': '#E0F5FD',
+        'on-primary-container': '#002970',
+        'secondary': '#002970',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002970',
+        'surface': '#FFFFFF',
+        'surface-canvas': '#F7F9FC',
+        'surface-subtle': '#ECF1F6',
+        'on-surface': '#101010',
+        'on-surface-secondary': '#505050',
+        'on-surface-muted': '#707070',
+        'outline': '#DEDEDE',
+        'outline-strong': '#C2C7CC',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E7F8F0',
+        'on-success-container': '#005232',
+        'warning': '#F5A623',
+        'on-warning': '#291800',
+        'warning-container': '#FFF7E6',
+        'on-warning-container': '#633F00',
+        'error': '#D94B4B',
+        'on-error': '#121212',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8E121C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'figure': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'figure-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'figure-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Fixed Left Navigation Sidebar -->
+    <aside class="w-60 bg-secondary text-on-secondary flex flex-col shrink-0 min-h-screen">
+      <div class="px-xl py-lg border-b border-surface/10 flex items-center gap-sm">
+        <div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+        </div>
+        <div>
+          <p class="font-headline text-title-sm text-on-secondary" data-design-text-token="title-sm">BizKavach</p>
+          <p class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Review Desk</p>
+        </div>
+      </div>
+
+      <nav aria-label="Reviewer navigation" class="flex-1 p-md flex flex-col gap-xs">
+        <a href="#" class="flex items-center gap-md px-md py-sm rounded text-on-secondary/80 hover:bg-surface/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-md">Overview</span>
+        </a>
+        <a href="#" class="flex items-center gap-md px-md py-sm rounded bg-primary text-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">list_alt</span>
+          <span data-design-text-token="label-md">Claims Queue</span>
+        </a>
+        <a href="#" class="flex items-center gap-md px-md py-sm rounded text-on-secondary/80 hover:bg-surface/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span>
+          <span data-design-text-token="label-md">Under Review</span>
+        </a>
+        <a href="#" class="flex items-center gap-md px-md py-sm rounded text-on-secondary/80 hover:bg-surface/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help_outline</span>
+          <span data-design-text-token="label-md">Needs Information</span>
+        </a>
+        <a href="#" class="flex items-center gap-md px-md py-sm rounded text-on-secondary/80 hover:bg-surface/10 font-label text-label-md">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">task_alt</span>
+          <span data-design-text-token="label-md">Completed</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="bg-surface border-b border-outline px-2xl py-md flex items-center justify-between gap-lg">
+        <div class="relative w-96">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-muted absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="top-search" type="search" placeholder="Search claims by ID or merchant..." class="w-full min-h-[40px] pl-3xl pr-md rounded bg-surface-canvas border border-outline text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+        </div>
+        <div class="flex items-center gap-md">
+          <button type="button" aria-label="Notifications" class="w-10 h-10 rounded-full bg-surface-canvas text-secondary flex items-center justify-center relative">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-primary absolute top-2.5 right-2.5"></span>
+          </button>
+          <div class="flex items-center gap-sm pl-md border-l border-outline">
+            <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md" aria-hidden="true">AS</div>
+            <div>
+              <p class="font-title text-title-sm text-secondary" data-design-text-token="title-sm">Ananya Sharma</p>
+              <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Claims Reviewer</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 p-2xl flex flex-col gap-xl">
+
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="font-headline text-headline-md text-secondary" data-design-text-token="headline-md">Claims Queue</h1>
+            <p class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">
+              Examine AI-organized merchant claim files and inspect original supporting evidence.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Compact Summary Metric Cards -->
+        <section class="grid grid-cols-4 gap-lg" aria-label="Queue summary metrics">
+          <div class="bg-surface rounded-lg border border-outline p-lg">
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total claims</p>
+            <p class="font-figure text-figure-md text-secondary tabular-nums mt-xs" data-design-text-token="figure-md">24</p>
+          </div>
+          <div class="bg-surface rounded-lg border border-outline p-lg">
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">New submissions</p>
+            <p class="font-figure text-figure-md text-secondary tabular-nums mt-xs" data-design-text-token="figure-md">5</p>
+          </div>
+          <div class="bg-surface rounded-lg border border-outline p-lg">
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Under review</p>
+            <p class="font-figure text-figure-md text-secondary tabular-nums mt-xs" data-design-text-token="figure-md">11</p>
+          </div>
+          <div class="bg-surface rounded-lg border border-outline p-lg">
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Awaiting merchant info</p>
+            <p class="font-figure text-figure-md text-on-warning-container tabular-nums mt-xs" data-design-text-token="figure-md">8</p>
+          </div>
+        </section>
+
+        <!-- Table Controls -->
+        <section class="bg-surface rounded-lg border border-outline shadow-sm overflow-hidden flex flex-col">
+          <div class="p-lg border-b border-outline flex flex-wrap items-center justify-between gap-md">
+            <div class="flex items-center gap-sm">
+              <button type="button" data-filter="all" class="filter-chip px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">All (5)</button>
+              <button type="button" data-filter="Under Review" class="filter-chip px-md py-xs rounded-full bg-surface-subtle text-on-surface-secondary font-label text-label-md">Under Review</button>
+              <button type="button" data-filter="Needs information" class="filter-chip px-md py-xs rounded-full bg-surface-subtle text-on-surface-secondary font-label text-label-md">Needs information</button>
+              <button type="button" data-filter="New" class="filter-chip px-md py-xs rounded-full bg-surface-subtle text-on-surface-secondary font-label text-label-md">New</button>
+            </div>
+            <div class="flex items-center gap-sm">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Date: Dec 2026</span>
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">· Sort: Newest first</span>
+            </div>
+          </div>
+
+          <!-- Claims Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-outline">
+                <tr>
+                  <th scope="col" class="px-lg py-md font-label text-label-md text-secondary">Claim ID</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-md text-secondary">Merchant</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-md text-secondary">Business category</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-md text-secondary">Incident type</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-md text-secondary">Submitted date</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-md text-secondary">Evidence status</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-md text-secondary">Current status</th>
+                  <th scope="col" class="px-lg py-md font-label text-label-md text-secondary text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline" id="claims-tbody">
+                <tr data-status="Under Review" class="claim-row bg-primary-container/20 hover:bg-primary-container/40 transition-colors">
+                  <td class="px-lg py-md font-label text-label-md text-secondary tabular-nums">CLM-1001</td>
+                  <td class="px-lg py-md font-title text-title-sm text-on-surface">Ramesh General Stores</td>
+                  <td class="px-lg py-md font-body text-body-md text-on-surface-secondary">Kirana Store</td>
+                  <td class="px-lg py-md font-body text-body-md text-on-surface-secondary">Water Damage</td>
+                  <td class="px-lg py-md font-body text-body-md text-on-surface-secondary tabular-nums">18 Dec 2026</td>
+                  <td class="px-lg py-md font-body text-body-sm text-on-success-container">Evidence available</td>
+                  <td class="px-lg py-md">
+                    <span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Under Review</span>
+                  </td>
+                  <td class="px-lg py-md text-right">
+                    <a href="../12-reviewer-claim-detail/ReviewerClaimDetail.html" class="inline-flex items-center px-md py-xs rounded bg-primary text-on-primary font-label text-label-sm">View claim</a>
+                  </td>
+                </tr>
+
+                <tr data-status="Needs information" class="claim-row hover:bg-surface-canvas transition-colors">
+                  <td class="px-lg py-md font-label text-label-md text-secondary tabular-nums">CLM-1000</td>
+                  <td class="px-lg py-md font-title text-title-sm text-on-surface">Patel Dairy &amp; Provisions</td>
+                  <td class="px-lg py-md font-body text-body-md text-on-surface-secondary">Grocery Shop</td>
+                  <td class="px-lg py-md font-body text-body-md text-on-surface-secondary">Equipment Damage</td>
+                  <td class="px-lg py-md font-body text-body-md text-on-surface-secondary tabular-nums">17 Dec 2026</td>
+                  <td class="px-lg py-md font-body text-body-sm text-on-warning-container">Missing invoice</td>
+                  <td class="px-lg py-md">
+                    <span class="px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Needs information</span>
+                  </td>
+                  <td class="px-lg py-md text-right">
+                    <a href="../12-reviewer-claim-detail/ReviewerClaimDetail.html" class="inline-flex items-center px-md py-xs rounded bg-surface border border-outline-strong text-secondary font-label text-label-sm">View claim</a>
+                  </td>
+                </tr>
+
+                <tr data-status="New" class="claim-row hover:bg-surface-canvas transition-colors">
+                  <td class="px-lg py-md font-label text-label-md text-secondary tabular-nums">CLM-0999</td>
+                  <td class="px-lg py-md font-title text-title-sm text-on-surface">Shree Ganesh Kirana</td>
+                  <td class="px-lg py-md font-body text-body-md text-on-surface-secondary">Kirana Store</td>
+                  <td class="px-lg py-md font-body text-body-md text-on-surface-secondary">Theft</td>
+                  <td class="px-lg py-md font-body text-body-md text-on-surface-secondary tabular-nums">16 Dec 2026</td>
+                  <td class="px-lg py-md font-body text-body-sm text-on-success-container">Evidence available</td>
+                  <td class="px-lg py-md">
+                    <span class="px-md py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">New</span>
+                  </td>
+                  <td class="px-lg py-md text-right">
+                    <a href="../12-reviewer-claim-detail/ReviewerClaimDetail.html" class="inline-flex items-center px-md py-xs rounded bg-surface border border-outline-strong text-secondary font-label text-label-sm">View claim</a>
+                  </td>
+                </tr>
+
+                <tr data-status="Under Review" class="claim-row hover:bg-surface-canvas transition-colors">
+                  <td class="px-lg py-md font-label text-label-md text-secondary tabular-nums">CLM-0998</td>
+                  <td class="px-lg py-md font-title text-title-sm text-on-surface">Nirmala Super Market</td>
+                  <td class="px-lg py-md font-body text-body-md text-on-surface-secondary">General Store</td>
+                  <td class="px-lg py-md font-body text-body-md text-on-surface-secondary">Fire</td>
+                  <td class="px-lg py-md font-body text-body-md text-on-surface-secondary tabular-nums">14 Dec 2026</td>
+                  <td class="px-lg py-md font-body text-body-sm text-on-success-container">Evidence available</td>
+                  <td class="px-lg py-md">
+                    <span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Under Review</span>
+                  </td>
+                  <td class="px-lg py-md text-right">
+                    <a href="../12-reviewer-claim-detail/ReviewerClaimDetail.html" class="inline-flex items-center px-md py-xs rounded bg-surface border border-outline-strong text-secondary font-label text-label-sm">View claim</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('.filter-chip');
+      var rows = document.querySelectorAll('.claim-row');
+      var search = document.getElementById('top-search');
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var filter = chip.getAttribute('data-filter');
+          chips.forEach(function (c) {
+            c.className = 'filter-chip px-md py-xs rounded-full bg-surface-subtle text-on-surface-secondary font-label text-label-md';
+          });
+          chip.className = 'filter-chip px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md';
+          rows.forEach(function (r) {
+            r.hidden = (filter !== 'all' && r.getAttribute('data-status') !== filter);
+          });
+        });
+      });
+
+      search.addEventListener('input', function () {
+        var q = search.value.toLowerCase();
+        rows.forEach(function (r) {
+          r.hidden = r.textContent.toLowerCase().indexOf(q) === -1;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customize your protection — BizKavach</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="37d83040f6584fe7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paytm-cyan': '#00BAF2',
+        'paytm-navy': '#002970',
+        'light-cyan': '#E0F5FD',
+        'primary': '#00BAF2',
+        'on-primary': '#002970',
+        'primary-container': '#E0F5FD',
+        'on-primary-container': '#002970',
+        'secondary': '#002970',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002970',
+        'surface': '#FFFFFF',
+        'surface-canvas': '#F7F9FC',
+        'surface-subtle': '#ECF1F6',
+        'on-surface': '#101010',
+        'on-surface-secondary': '#505050',
+        'on-surface-muted': '#707070',
+        'outline': '#DEDEDE',
+        'outline-strong': '#C2C7CC',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E7F8F0',
+        'on-success-container': '#005232',
+        'warning': '#F5A623',
+        'on-warning': '#291800',
+        'warning-container': '#FFF7E6',
+        'on-warning-container': '#633F00',
+        'error': '#D94B4B',
+        'on-error': '#121212',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8E121C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'figure': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'figure-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'figure-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[412px] mx-auto bg-surface-canvas flex flex-col">
+
+    <!-- Contextual Header -->
+    <header class="bg-surface border-b border-outline px-lg py-md flex items-center gap-md sticky top-0 z-20">
+      <a href="../03-ai-risk-assessment/AiRiskAssessment.html" aria-label="Back to risk assessment" class="w-10 h-10 rounded-full flex items-center justify-center text-secondary hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex-1">
+        <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">BizKavach · Step 3 of 3</p>
+        <h1 class="font-headline text-title-lg text-secondary" data-design-text-token="title-lg">Customize your protection</h1>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-lg flex flex-col gap-md pb-44">
+      <p class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">
+        Choose the protection that matters to your business.
+      </p>
+
+      <!-- Inline Saved Confirmation (hidden until Save clicked) -->
+      <div id="saved-banner" hidden class="bg-success-container border border-success rounded-lg p-md flex items-start gap-md">
+        <span class="material-symbols-outlined text-[22px] text-on-success-container shrink-0" aria-hidden="true">check_circle</span>
+        <div class="flex-1 flex flex-col gap-xs">
+          <p class="font-title text-title-sm text-on-success-container" data-design-text-token="title-sm">Your protection preferences have been saved.</p>
+          <a href="../05-merchant-dashboard/MerchantDashboard.html" class="font-label text-label-md text-on-success-container underline w-fit" data-design-text-token="label-md">Go to BizKavach Dashboard</a>
+        </div>
+      </div>
+
+      <!-- Coverage Modules List -->
+      <div class="flex flex-col gap-md" id="modules-list">
+        <!-- 1. Stock (Selected) -->
+        <label class="module-card bg-surface rounded-lg border-2 border-primary p-lg shadow-sm flex items-start justify-between gap-md cursor-pointer">
+          <div class="flex items-start gap-md">
+            <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <span class="font-title text-title-md text-secondary" data-design-text-token="title-md">Stock</span>
+                <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Recommended</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Protection for eligible business stock.</p>
+              <p class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">Illustrative cover: ₹2,50,000 · ₹1,850/yr</p>
+            </div>
+          </div>
+          <input type="checkbox" checked data-premium="1850" class="module-toggle mt-xs w-5 h-5 rounded text-secondary border-outline-strong focus:ring-primary">
+        </label>
+
+        <!-- 2. Shop (Selected) -->
+        <label class="module-card bg-surface rounded-lg border-2 border-primary p-lg shadow-sm flex items-start justify-between gap-md cursor-pointer">
+          <div class="flex items-start gap-md">
+            <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-secondary" data-design-text-token="title-md">Shop</span>
+              <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Protection for eligible shop fittings, fixtures and contents.</p>
+              <p class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">Illustrative cover: ₹3,00,000 · ₹1,200/yr</p>
+            </div>
+          </div>
+          <input type="checkbox" checked data-premium="1200" class="module-toggle mt-xs w-5 h-5 rounded text-secondary border-outline-strong focus:ring-primary">
+        </label>
+
+        <!-- 3. Devices (Selected) -->
+        <label class="module-card bg-surface rounded-lg border-2 border-primary p-lg shadow-sm flex items-start justify-between gap-md cursor-pointer">
+          <div class="flex items-start gap-md">
+            <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">kitchen</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-secondary" data-design-text-token="title-md">Devices</span>
+              <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Protection for eligible business equipment and devices.</p>
+              <p class="font-label text-label-md text-secondary tabular-nums" data-design-text-token="label-md">Illustrative cover: ₹75,000 · ₹950/yr</p>
+            </div>
+          </div>
+          <input type="checkbox" checked data-premium="950" class="module-toggle mt-xs w-5 h-5 rounded text-secondary border-outline-strong focus:ring-primary">
+        </label>
+
+        <!-- 4. Staff (Unselected) -->
+        <label class="module-card bg-surface rounded-lg border border-outline p-lg shadow-sm flex items-start justify-between gap-md cursor-pointer">
+          <div class="flex items-start gap-md">
+            <div class="w-10 h-10 rounded bg-surface-subtle text-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">badge</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-secondary" data-design-text-token="title-md">Staff</span>
+              <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Explore eligible protection for employees.</p>
+              <p class="font-label text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">Illustrative estimate: ₹600/yr</p>
+            </div>
+          </div>
+          <input type="checkbox" data-premium="600" class="module-toggle mt-xs w-5 h-5 rounded text-secondary border-outline-strong focus:ring-primary">
+        </label>
+
+        <!-- 5. Liability (Unselected) -->
+        <label class="module-card bg-surface rounded-lg border border-outline p-lg shadow-sm flex items-start justify-between gap-md cursor-pointer">
+          <div class="flex items-start gap-md">
+            <div class="w-10 h-10 rounded bg-surface-subtle text-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">gavel</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-secondary" data-design-text-token="title-md">Liability</span>
+              <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Explore protection for eligible third-party liability risks.</p>
+              <p class="font-label text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">Illustrative estimate: ₹500/yr</p>
+            </div>
+          </div>
+          <input type="checkbox" data-premium="500" class="module-toggle mt-xs w-5 h-5 rounded text-secondary border-outline-strong focus:ring-primary">
+        </label>
+
+        <!-- 6. Business Interruption (Unselected) -->
+        <label class="module-card bg-surface rounded-lg border border-outline p-lg shadow-sm flex items-start justify-between gap-md cursor-pointer">
+          <div class="flex items-start gap-md">
+            <div class="w-10 h-10 rounded bg-surface-subtle text-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">pause_circle</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-secondary" data-design-text-token="title-md">Business Interruption</span>
+              <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Explore optional protection against eligible interruption-related losses.</p>
+              <p class="font-label text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">Illustrative estimate: ₹750/yr</p>
+            </div>
+          </div>
+          <input type="checkbox" data-premium="750" class="module-toggle mt-xs w-5 h-5 rounded text-secondary border-outline-strong focus:ring-primary">
+        </label>
+      </div>
+    </main>
+
+    <!-- Sticky Bottom Summary Card -->
+    <div class="bg-surface border-t border-outline p-lg sticky bottom-0 z-20 flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="font-label text-label-md text-on-surface-secondary" data-design-text-token="label-md">
+            Selected modules: <strong id="selected-count" class="text-secondary tabular-nums">3</strong>
+          </p>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            Illustrative demo estimate — not an insurer-issued quotation.
+          </p>
+        </div>
+        <div class="text-right shrink-0">
+          <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Est. annual</p>
+          <p id="total-premium" class="font-figure text-figure-md text-secondary tabular-nums" data-design-text-token="figure-md">₹4,000</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-sm">
+        <a href="../03-ai-risk-assessment/AiRiskAssessment.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-12 px-sm rounded bg-surface text-secondary border border-outline-strong font-label text-label-sm text-center">
+          <span data-design-text-token="label-sm">Review recommendations</span>
+        </a>
+        <button id="save-selection-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-12 px-sm rounded bg-primary text-on-primary font-label text-label-md">
+          <span data-design-text-token="label-md">Save my selection</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggles = document.querySelectorAll('.module-toggle');
+      var countEl = document.getElementById('selected-count');
+      var totalEl = document.getElementById('total-premium');
+      var saveBtn = document.getElementById('save-selection-btn');
+      var savedBanner = document.getElementById('saved-banner');
+
+      function updateSummary() {
+        var count = 0;
+        var sum = 0;
+        toggles.forEach(function (t) {
+          var card = t.closest('.module-card');
+          if (t.checked) {
+            count++;
+            sum += parseInt(t.getAttribute('data-premium') || '0', 10);
+            card.classList.add('border-2', 'border-primary');
+            card.classList.remove('border', 'border-outline');
+          } else {
+            card.classList.remove('border-2', 'border-primary');
+            card.classList.add('border', 'border-outline');
+          }
+        });
+        countEl.textContent = count;
+        totalEl.textContent = '₹' + sum.toLocaleString('en-IN');
+      }
+
+      toggles.forEach(function (t) {
+        t.addEventListener('change', updateSummary);
+      });
+
+      saveBtn.addEventListener('click', function () {
+        savedBanner.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+
+
+</body></html>

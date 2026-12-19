@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report a loss — BizKavach</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="37d83040f6584fe7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paytm-cyan': '#00BAF2',
+        'paytm-navy': '#002970',
+        'light-cyan': '#E0F5FD',
+        'primary': '#00BAF2',
+        'on-primary': '#002970',
+        'primary-container': '#E0F5FD',
+        'on-primary-container': '#002970',
+        'secondary': '#002970',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002970',
+        'surface': '#FFFFFF',
+        'surface-canvas': '#F7F9FC',
+        'surface-subtle': '#ECF1F6',
+        'on-surface': '#101010',
+        'on-surface-secondary': '#505050',
+        'on-surface-muted': '#707070',
+        'outline': '#DEDEDE',
+        'outline-strong': '#C2C7CC',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E7F8F0',
+        'on-success-container': '#005232',
+        'warning': '#F5A623',
+        'on-warning': '#291800',
+        'warning-container': '#FFF7E6',
+        'on-warning-container': '#633F00',
+        'error': '#D94B4B',
+        'on-error': '#121212',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8E121C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'figure': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'figure-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'figure-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[412px] mx-auto bg-surface-canvas flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-surface border-b border-outline px-lg py-md flex items-center gap-md sticky top-0 z-20">
+      <a href="../05-merchant-dashboard/MerchantDashboard.html" aria-label="Back to BizKavach Dashboard" class="w-10 h-10 rounded-full flex items-center justify-center text-secondary hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex-1">
+        <h1 class="font-headline text-title-lg text-secondary" data-design-text-token="title-lg">Report a loss</h1>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Tell us what happened. You can speak or type.</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-lg flex flex-col gap-lg pb-24">
+
+      <!-- Incident Selection -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-title text-title-md text-secondary" data-design-text-token="title-md">What type of incident occurred?</h2>
+        <div class="grid grid-cols-2 gap-sm" id="incident-grid">
+          <button type="button" class="incident-card bg-primary-container border-2 border-primary rounded-lg p-md flex items-center gap-sm text-left">
+            <span class="material-symbols-outlined text-[22px] text-secondary" aria-hidden="true">water_drop</span>
+            <span class="font-title text-title-sm text-secondary" data-design-text-token="title-sm">Water damage</span>
+          </button>
+          <button type="button" class="incident-card bg-surface border border-outline rounded-lg p-md flex items-center gap-sm text-left">
+            <span class="material-symbols-outlined text-[22px] text-on-surface-secondary" aria-hidden="true">local_fire_department</span>
+            <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Fire</span>
+          </button>
+          <button type="button" class="incident-card bg-surface border border-outline rounded-lg p-md flex items-center gap-sm text-left">
+            <span class="material-symbols-outlined text-[22px] text-on-surface-secondary" aria-hidden="true">lock_open</span>
+            <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Theft</span>
+          </button>
+          <button type="button" class="incident-card bg-surface border border-outline rounded-lg p-md flex items-center gap-sm text-left">
+            <span class="material-symbols-outlined text-[22px] text-on-surface-secondary" aria-hidden="true">devices_other</span>
+            <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Equipment damage</span>
+          </button>
+          <button type="button" class="incident-card col-span-2 bg-surface border border-outline rounded-lg p-md flex items-center gap-sm text-left">
+            <span class="material-symbols-outlined text-[22px] text-on-surface-secondary" aria-hidden="true">more_horiz</span>
+            <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Other</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Incident Description (Voice + Text + Language Selector) -->
+      <section class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Describe what happened</h2>
+          <div class="flex items-center gap-xs">
+            <span class="px-sm py-xs rounded-full bg-surface-subtle text-on-surface-secondary font-label text-label-sm" data-design-text-token="label-sm">हिंदी</span>
+            <span class="px-sm py-xs rounded-full bg-surface-subtle text-on-surface-secondary font-label text-label-sm" data-design-text-token="label-sm">मराठी</span>
+            <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">English</span>
+          </div>
+        </div>
+
+        <button type="button" class="w-full min-h-[48px] px-lg rounded-lg bg-primary-container border border-primary text-on-primary-container flex items-center justify-center gap-sm font-label text-label-md">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mic</span>
+          <span data-design-text-token="label-md">Tap to record voice statement</span>
+        </button>
+
+        <textarea rows="3" aria-label="Describe what happened" class="w-full rounded bg-surface border border-outline-strong p-md font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">Heavy rain entered the shop and damaged some rice bags and other stock.</textarea>
+      </section>
+
+      <!-- Photograph Evidence -->
+      <section class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Photograph evidence</h2>
+          <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">2 photos added</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <button type="button" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-md rounded bg-primary text-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+            <span data-design-text-token="label-md">Take a photo</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-md rounded bg-surface text-secondary border border-outline-strong font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_photo_alternate</span>
+            <span data-design-text-token="label-md">Upload from gallery</span>
+          </button>
+        </div>
+
+        <!-- Uploaded Thumbnails -->
+        <div class="grid grid-cols-2 gap-md pt-xs">
+          <div class="rounded-lg border border-outline overflow-hidden bg-surface-canvas">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCj_F1ZCcNQh0QzpfKnhdVJyc7_1NLnp7fZM8_uIRtH7ohhcr1KU_ebtqWfs-13mp_O-av8SBvAvIY-_2yZT-rESLE8ZnPWxgfC435k9X0jsBivMebJcARCvtDTyI_9Yfsqm7JgK-2Lww9ttl3JxxT1KnsdUn9cxxsMIqHYsQ2Fulws186fjzmrmbeayhg9RIsyltkjRiB4gsaDZ__2ILDcIgWpUU_lJ_zQVzVyJiB9bVeklRhmrCkTSqfezA" alt="Photo 1: Water near stacked rice bags" class="w-full h-28 object-cover" data-stitch-original-src="9f301812ae9a4bed===../../images/damage_rice_bags_1.jpg">
+            <p class="px-sm py-xs font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Photo 1</p>
+          </div>
+          <div class="rounded-lg border border-outline overflow-hidden bg-surface-canvas">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8jthVJRGA57BOeChtUQFrlgWTfSiaRyjR6zYz9SIgvSx2e1KFnD6_zh_Hv-LyvBqRLPpNsAdd2UJmrXUgf-KyDd6Oz9cffp3ZObxEBf9uPniRGJmWYAx76KcSepVk9o6Lbcq3mujxhvNX7eiIGW-FYUlNLm_hQ6Zr-u5O-yHN6On-dDgKqIOUNBCRFdwLYsIrtjWLz77xWNgKBpA5XRN_9uRzO4trvG4cuzDla3_pNx-8DiGDZV_IUqczSg" alt="Photo 2: Damaged and soaked rice bags" class="w-full h-28 object-cover" data-stitch-original-src="13c518af6ab48132===../../images/damage_rice_bags_2.jpg">
+            <p class="px-sm py-xs font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Photo 2</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Action -->
+    <div class="bg-surface border-t border-outline p-lg sticky bottom-0 z-20">
+      <a href="../09-ai-claim-file/AiClaimFile.html" class="w-full inline-flex items-center justify-center min-h-12 px-xl rounded bg-primary text-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg">Continue</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var cards = document.querySelectorAll('.incident-card');
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          cards.forEach(function (c) {
+            c.className = 'incident-card bg-surface border border-outline rounded-lg p-md flex items-center gap-sm text-left' + (c.classList.contains('col-span-2') ? ' col-span-2' : '');
+          });
+          card.className = 'incident-card bg-primary-container border-2 border-primary rounded-lg p-md flex items-center gap-sm text-left' + (card.classList.contains('col-span-2') ? ' col-span-2' : '');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

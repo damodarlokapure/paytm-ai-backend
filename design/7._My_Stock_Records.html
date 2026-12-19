@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My stock records — BizKavach</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="37d83040f6584fe7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paytm-cyan': '#00BAF2',
+        'paytm-navy': '#002970',
+        'light-cyan': '#E0F5FD',
+        'primary': '#00BAF2',
+        'on-primary': '#002970',
+        'primary-container': '#E0F5FD',
+        'on-primary-container': '#002970',
+        'secondary': '#002970',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002970',
+        'surface': '#FFFFFF',
+        'surface-canvas': '#F7F9FC',
+        'surface-subtle': '#ECF1F6',
+        'on-surface': '#101010',
+        'on-surface-secondary': '#505050',
+        'on-surface-muted': '#707070',
+        'outline': '#DEDEDE',
+        'outline-strong': '#C2C7CC',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E7F8F0',
+        'on-success-container': '#005232',
+        'warning': '#F5A623',
+        'on-warning': '#291800',
+        'warning-container': '#FFF7E6',
+        'on-warning-container': '#633F00',
+        'error': '#D94B4B',
+        'on-error': '#121212',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8E121C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'figure': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'figure-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'figure-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[412px] mx-auto bg-surface-canvas flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-surface border-b border-outline px-lg py-md flex items-center justify-between gap-md sticky top-0 z-20">
+      <div class="flex items-center gap-md">
+        <a href="../05-merchant-dashboard/MerchantDashboard.html" aria-label="Back to BizKavach Dashboard" class="w-10 h-10 rounded-full flex items-center justify-center text-secondary hover:bg-surface-subtle">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="font-headline text-title-lg text-secondary" data-design-text-token="title-lg">My stock records</h1>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Your purchase history in one place.</p>
+        </div>
+      </div>
+      <a href="../06-add-purchase-bill/AddPurchaseBill.html" aria-label="Add purchase bill" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-lg flex flex-col gap-lg pb-24">
+
+      <!-- Summary Cards -->
+      <section class="grid grid-cols-3 gap-sm">
+        <div class="bg-surface rounded-lg border border-outline p-md shadow-sm">
+          <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Recorded stock</p>
+          <p class="font-title text-title-md text-secondary tabular-nums mt-xs" data-design-text-token="title-md">₹2,80,000</p>
+        </div>
+        <div class="bg-surface rounded-lg border border-outline p-md shadow-sm">
+          <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Bills recorded</p>
+          <p class="font-title text-title-md text-secondary tabular-nums mt-xs" data-design-text-token="title-md">12</p>
+        </div>
+        <div class="bg-surface rounded-lg border border-outline p-md shadow-sm">
+          <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Latest purchase</p>
+          <p class="font-title text-title-sm text-on-surface tabular-nums mt-xs" data-design-text-token="title-sm">12 Dec 2026</p>
+        </div>
+      </section>
+
+      <!-- Coverage Comparison Card -->
+      <section class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <h2 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Stock vs. illustrative cover</h2>
+          <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Gap: ₹70,000</span>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <div class="flex items-center justify-between text-body-sm">
+            <span class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Recorded stock value</span>
+            <span class="font-title text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">₹2,80,000</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-surface-subtle overflow-hidden">
+            <div class="h-full bg-secondary rounded-full" style="width: 100%;"></div>
+          </div>
+
+          <div class="flex items-center justify-between text-body-sm pt-xs">
+            <span class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Illustrative stock cover</span>
+            <span class="font-title text-title-sm text-secondary tabular-nums" data-design-text-token="title-sm">₹2,10,000</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-surface-subtle overflow-hidden">
+            <div class="h-full bg-primary rounded-full" style="width: 75%;"></div>
+          </div>
+
+          <div class="flex items-center justify-between pt-xs border-t border-outline">
+            <span class="font-label text-label-md text-on-warning-container" data-design-text-token="label-md">Potential coverage gap</span>
+            <span class="font-title text-title-md text-on-warning-container tabular-nums" data-design-text-token="title-md">₹70,000</span>
+          </div>
+        </div>
+
+        <p class="font-body text-body-sm text-on-surface-secondary text-pretty" data-design-text-token="body-sm">
+          Your recorded stock value is higher than your illustrative stock cover amount. (Comparison is illustrative only.)
+        </p>
+
+        <a href="../04-customize-coverage/CustomizeCoverage.html" class="w-full inline-flex items-center justify-center min-h-12 px-lg rounded bg-primary text-on-primary font-label text-label-md">
+          <span data-design-text-token="label-md">Review stock protection</span>
+        </a>
+      </section>
+
+      <!-- Inventory List -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Confirmed purchase records</h2>
+        <div class="bg-surface rounded-lg border border-outline divide-y divide-outline shadow-sm">
+          <a href="../06-add-purchase-bill/AddPurchaseBill.html" class="p-lg flex items-center justify-between gap-md hover:bg-surface-canvas">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-sm text-secondary" data-design-text-token="title-sm">Rice bags (20 bags)</span>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Bill #003 · ABC Wholesale · 12 Dec 2026</span>
+            </div>
+            <div class="flex items-center gap-xs shrink-0">
+              <span class="font-title text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">₹24,000</span>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+            </div>
+          </a>
+
+          <a href="../06-add-purchase-bill/AddPurchaseBill.html" class="p-lg flex items-center justify-between gap-md hover:bg-surface-canvas">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-sm text-secondary" data-design-text-token="title-sm">Cooking oil (12 tins)</span>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Bill #002 · Goa Traders · 09 Dec 2026</span>
+            </div>
+            <div class="flex items-center gap-xs shrink-0">
+              <span class="font-title text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">₹18,000</span>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+            </div>
+          </a>
+
+          <a href="../06-add-purchase-bill/AddPurchaseBill.html" class="p-lg flex items-center justify-between gap-md hover:bg-surface-canvas">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-sm text-secondary" data-design-text-token="title-sm">Wheat flour (15 sacks)</span>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Bill #001 · Konkan Agro · 05 Dec 2026</span>
+            </div>
+            <div class="flex items-center gap-xs shrink-0">
+              <span class="font-title text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">₹12,000</span>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+            </div>
+          </a>
+
+          <a href="../06-add-purchase-bill/AddPurchaseBill.html" class="p-lg flex items-center justify-between gap-md hover:bg-surface-canvas">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-sm text-secondary" data-design-text-token="title-sm">Biscuits and snacks (18 cartons)</span>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Bill #000 · Sahyadri Dist. · 01 Dec 2026</span>
+            </div>
+            <div class="flex items-center gap-xs shrink-0">
+              <span class="font-title text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">₹9,500</span>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">chevron_right</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

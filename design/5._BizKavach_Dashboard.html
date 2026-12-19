@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizKavach Dashboard — Paytm for Business</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="37d83040f6584fe7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paytm-cyan': '#00BAF2',
+        'paytm-navy': '#002970',
+        'light-cyan': '#E0F5FD',
+        'primary': '#00BAF2',
+        'on-primary': '#002970',
+        'primary-container': '#E0F5FD',
+        'on-primary-container': '#002970',
+        'secondary': '#002970',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002970',
+        'surface': '#FFFFFF',
+        'surface-canvas': '#F7F9FC',
+        'surface-subtle': '#ECF1F6',
+        'on-surface': '#101010',
+        'on-surface-secondary': '#505050',
+        'on-surface-muted': '#707070',
+        'outline': '#DEDEDE',
+        'outline-strong': '#C2C7CC',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E7F8F0',
+        'on-success-container': '#005232',
+        'warning': '#F5A623',
+        'on-warning': '#291800',
+        'warning-container': '#FFF7E6',
+        'on-warning-container': '#633F00',
+        'error': '#D94B4B',
+        'on-error': '#121212',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8E121C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'figure': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'figure-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'figure-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[412px] mx-auto bg-surface-canvas flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-secondary text-on-secondary px-lg py-md flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-md">
+        <a href="../01-paytm-merchant-entry/PaytmMerchantEntry.html" aria-label="Back to Paytm Home" class="w-9 h-9 rounded-full flex items-center justify-center text-on-secondary hover:bg-surface/10">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <p class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Welcome back, Ramesh</p>
+          <h1 class="font-headline text-title-lg text-on-secondary" data-design-text-token="title-lg">BizKavach</h1>
+        </div>
+      </div>
+      <a href="../02-voice-onboarding/VoiceOnboarding.html" aria-label="Edit shop profile" class="w-9 h-9 rounded-full bg-surface/10 text-on-secondary flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-lg flex flex-col gap-lg pb-24">
+
+      <!-- Business Protection Card -->
+      <section class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-md">
+          <div>
+            <h2 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Ramesh General Stores</h2>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Kirana Store · Goa, India</p>
+          </div>
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+            Active
+          </span>
+        </div>
+        <div class="grid grid-cols-2 gap-md pt-md border-t border-outline">
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Profile status</p>
+            <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Completed</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Protection preferences</p>
+            <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Saved (3 modules)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Primary Action Grid (4 prominent cards) -->
+      <section aria-label="Primary actions">
+        <h2 class="font-title text-title-sm text-secondary mb-sm" data-design-text-token="title-sm">Quick actions</h2>
+        <div class="grid grid-cols-2 gap-md">
+          <a href="../04-customize-coverage/CustomizeCoverage.html" class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md hover:border-primary transition-colors duration-state-change">
+            <div class="w-11 h-11 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">shield</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-secondary" data-design-text-token="title-sm">My Protection</h3>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Stock, Shop &amp; Devices</p>
+            </div>
+          </a>
+
+          <a href="../06-add-purchase-bill/AddPurchaseBill.html" class="bg-surface rounded-lg border border-primary p-lg shadow-sm flex flex-col gap-md hover:bg-primary-container/30 transition-colors duration-state-change">
+            <div class="w-11 h-11 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">document_scanner</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-secondary" data-design-text-token="title-sm">Add Purchase Bill</h3>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Scan bill with AI</p>
+            </div>
+          </a>
+
+          <a href="../07-inventory-records/InventoryRecords.html" class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md hover:border-primary transition-colors duration-state-change">
+            <div class="w-11 h-11 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">inventory_2</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-secondary" data-design-text-token="title-sm">Inventory Records</h3>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">12 bills · ₹2,80,000</p>
+            </div>
+          </a>
+
+          <a href="../08-report-a-loss/ReportALoss.html" class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md hover:border-primary transition-colors duration-state-change">
+            <div class="w-11 h-11 rounded-lg bg-warning-container text-on-warning-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">assignment_late</span>
+            </div>
+            <div>
+              <h3 class="font-title text-title-sm text-secondary" data-design-text-token="title-sm">Report a Loss</h3>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Voice, text &amp; photos</p>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Inventory Summary -->
+      <section class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Inventory summary</h2>
+          <a href="../07-inventory-records/InventoryRecords.html" class="font-label text-label-md text-secondary underline" data-design-text-token="label-md">View all</a>
+        </div>
+        <div class="grid grid-cols-3 gap-sm pt-sm border-t border-outline">
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Recorded stock</p>
+            <p class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹2,80,000</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Bills saved</p>
+            <p class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">12</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Last updated</p>
+            <p class="font-title text-title-sm text-on-surface tabular-nums" data-design-text-token="title-sm">12 Dec 2026</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Claims Summary -->
+      <section class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Claims summary</h2>
+          <a href="../10-claim-timeline/ClaimTimeline.html" class="font-label text-label-md text-secondary underline" data-design-text-token="label-md">Track claim</a>
+        </div>
+        <div class="flex items-center justify-between gap-md pt-sm border-t border-outline">
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Active claims: 1 (CLM-1001)</p>
+            <p class="font-body text-body-sm text-on-surface-secondary mt-xs" data-design-text-token="body-sm">Water damage · Ramesh General Stores</p>
+          </div>
+          <span class="px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">Under review</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Merchant Navigation -->
+    <nav aria-label="BizKavach navigation" class="bg-surface border-t border-outline px-lg py-sm grid grid-cols-4 gap-xs sticky bottom-0 z-20">
+      <a href="../01-paytm-merchant-entry/PaytmMerchantEntry.html" class="flex flex-col items-center gap-xs py-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Paytm</span>
+      </a>
+      <a href="#" class="flex flex-col items-center gap-xs py-xs text-secondary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shield</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">BizKavach</span>
+      </a>
+      <a href="../07-inventory-records/InventoryRecords.html" class="flex flex-col items-center gap-xs py-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Stock</span>
+      </a>
+      <a href="../10-claim-timeline/ClaimTimeline.html" class="flex flex-col items-center gap-xs py-xs text-on-surface-muted">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">assignment</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Claims</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

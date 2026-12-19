@@ -1,0 +1,283 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// Monetary amounts in this prototype are stored as whole integer rupees.
+// Coverage premium and limit fields are illustrative UI estimates, not policy terms.
+model Merchant {
+  id                      String   @id @default(cuid())
+  ownerName               String
+  initials                String?
+  businessName            String
+  category                String
+  location                String
+  estimatedStockRupees    Int      @default(0)
+  employees               Int      @default(0)
+  equipment               String   @default("")
+  monthlySalesRupees      Int      @default(0)
+  todaysCollectionsRupees Int      @default(0)
+  todaysPaymentsCount     Int      @default(0)
+  language                String   @default("en")
+  voiceTranscript         String?
+  profileConfirmed        Boolean  @default(false)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  openingInventoryBalance InventoryOpeningBalance?
+  coverageSelections     MerchantCoverage[]
+  purchaseBills          PurchaseBill[]
+  claims                 Claim[]
+
+  @@index([businessName])
+}
+
+// This aggregate captures older ledger totals without inventing invoice rows.
+model InventoryOpeningBalance {
+  id                  String   @id @default(cuid())
+  merchantId          String   @unique
+  label               String   @default("Opening inventory balance")
+  amountRupees        Int
+  historicalBillCount Int
+  sourceNote          String   @default("Aggregate of historical bills; individual invoices are not available")
+  recordedAt          DateTime @default(now())
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  merchant Merchant @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+}
+
+model CoverageModule {
+  id                              String   @id @default(cuid())
+  code                            String   @unique
+  name                            String
+  subtitle                        String
+  description                     String
+  illustrativeCoverRupees         Int      @default(0)
+  illustrativeStockLimitRupees    Int?
+  illustrativeAnnualPremiumRupees Int      @default(0)
+  recommended                     Boolean  @default(false)
+  icon                            String?
+  isIllustrative                  Boolean  @default(true)
+  createdAt                       DateTime @default(now())
+  updatedAt                       DateTime @updatedAt
+
+  merchantSelections MerchantCoverage[]
+}
+
+model MerchantCoverage {
+  id               String   @id @default(cuid())
+  merchantId       String
+  coverageModuleId String
+  selected         Boolean  @default(false)
+  selectedAt       DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  merchant       Merchant       @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  coverageModule CoverageModule @relation(fields: [coverageModuleId], references: [id], onDelete: Cascade)
+
+  @@unique([merchantId, coverageModuleId])
+  @@index([coverageModuleId])
+}
+
+model PurchaseBill {
+  id                    String   @id @default(cuid())
+  merchantId            String
+  externalId            String?  @unique
+  billNumber            String
+  supplier              String
+  purchaseDate          DateTime?
+  itemName              String
+  unitLabel             String?
+  quantity              Float    @default(1)
+  unitPriceRupees       Int      @default(0)
+  totalRupees           Int      @default(0)
+  status                String   @default("Confirmed")
+  originalFilePath      String?
+  originalFileName      String?
+  originalMimeType      String?
+  originalFileSizeBytes Int?
+  extractedDataJson     String?
+  correctedDataJson     String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  merchant  Merchant        @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  evidences ClaimEvidence[]
+
+  @@index([merchantId])
+  @@index([purchaseDate])
+}
+
+model Claim {
+  id                           String   @id @default(cuid())
+  claimNumber                  String   @unique
+  merchantId                   String
+  merchantNameSnapshot         String
+  businessCategorySnapshot     String
+  locationSnapshot             String
+  stockValueRupees             Int      @default(0)
+  employeesLabel               String?
+  equipmentSnapshot            String?
+  selectedCoverageSnapshotJson String?
+  incidentType                 String
+  submittedAt                  DateTime?
+  evidenceStatus               String?
+  status                       String   @default("New")
+  originalDescription          String
+  aiSummary                    String?
+  merchantConfirmedAccuracy    Boolean  @default(false)
+  requestedInfoPrompt          String?
+  activeRequestMessage         String?
+  createdAt                    DateTime @default(now())
+  updatedAt                    DateTime @updatedAt
+
+  merchant      Merchant          @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  evidence      ClaimEvidence[]
+  analyses      ClaimAnalysis[]
+  timeline      ClaimTimeline[]
+  reviewerNotes ReviewerNote[]
+  updates       ClaimUpdate[]
+  reviewOutcome ReviewOutcome?
+
+  @@index([merchantId])
+  @@index([status])
+  @@index([submittedAt])
+  @@index([merchantId, status, submittedAt])
+}
+
+model ClaimEvidence {
+  id                    String   @id @default(cuid())
+  claimId               String
+  purchaseBillId        String?
+  externalId            String?
+  type                  String   // PHOTO, PURCHASE_BILL, or ADDITIONAL_DOCUMENT
+  label                 String?
+  title                 String
+  meta                  String?
+  description           String?
+  tag                   String?
+  originalFilePath      String
+  originalFileName      String?
+  originalMimeType      String?
+  originalFileSizeBytes Int?
+  capturedAt            DateTime?
+  extractedSummary      String?
+  extractedDataJson     String?
+  correctedDataJson     String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  claim        Claim                   @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  purchaseBill PurchaseBill?           @relation(fields: [purchaseBillId], references: [id], onDelete: SetNull)
+  analysisRefs ClaimAnalysisEvidence[]
+
+  @@unique([claimId, externalId])
+  @@index([claimId])
+  @@index([purchaseBillId])
+  @@index([type])
+}
+
+// One analysis snapshot per run; each source category has its own fields.
+// Evidence references are attached by category in ClaimAnalysisEvidence.
+model ClaimAnalysis {
+  id                            String   @id @default(cuid())
+  claimId                       String
+  photoObservedText             String?
+  photoObservedMerchantText     String?
+  photoObservedSourceLabel      String?
+  merchantReportedText          String?
+  merchantReportedMerchantText  String?
+  merchantReportedSourceLabel   String?
+  documentSupportedText         String?
+  documentSupportedMerchantText String?
+  documentSupportedSourceLabel  String?
+  unverifiedText                String?
+  unverifiedSourceLabel         String?
+  unverifiedHint                String?
+  suggestedFollowUp             String?
+  modelName                     String?
+  analyzedAt                    DateTime @default(now())
+  createdAt                     DateTime @default(now())
+
+  claim        Claim                   @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  evidenceRefs ClaimAnalysisEvidence[]
+
+  @@index([claimId, analyzedAt])
+}
+
+model ClaimAnalysisEvidence {
+  id              String   @id @default(cuid())
+  claimAnalysisId String
+  claimEvidenceId String
+  category        String   // PHOTO_OBSERVED, MERCHANT_REPORTED, DOCUMENT_SUPPORTED, or UNVERIFIED
+  createdAt       DateTime @default(now())
+
+  analysis ClaimAnalysis @relation(fields: [claimAnalysisId], references: [id], onDelete: Cascade)
+  evidence ClaimEvidence @relation(fields: [claimEvidenceId], references: [id], onDelete: Cascade)
+
+  @@unique([claimAnalysisId, claimEvidenceId, category])
+  @@index([claimEvidenceId])
+}
+
+model ClaimTimeline {
+  id         String   @id @default(cuid())
+  claimId    String
+  key        String
+  label      String
+  occurredAt DateTime?
+  displayDate String?
+  state      String   @default("pending") // completed, current, or pending
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  claim Claim @relation(fields: [claimId], references: [id], onDelete: Cascade)
+
+  @@index([claimId, sortOrder])
+}
+
+model ReviewerNote {
+  id        String   @id @default(cuid())
+  claimId   String
+  actor     String
+  note      String
+  displayDate String?
+  createdAt DateTime @default(now())
+
+  claim Claim @relation(fields: [claimId], references: [id], onDelete: Cascade)
+
+  @@index([claimId, createdAt])
+}
+
+model ClaimUpdate {
+  id        String   @id @default(cuid())
+  claimId   String
+  actor     String
+  message   String
+  displayDate String?
+  createdAt DateTime @default(now())
+
+  claim Claim @relation(fields: [claimId], references: [id], onDelete: Cascade)
+
+  @@index([claimId, createdAt])
+}
+
+model ReviewOutcome {
+  id                   String   @id @default(cuid())
+  claimId              String   @unique
+  outcomeType          String
+  summary              String
+  reviewerName         String
+  recordedAt           DateTime @default(now())
+  approvedAmountRupees Int?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  claim Claim @relation(fields: [claimId], references: [id], onDelete: Cascade)
+}

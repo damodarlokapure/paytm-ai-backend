@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add purchase bill — BizKavach</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="37d83040f6584fe7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paytm-cyan': '#00BAF2',
+        'paytm-navy': '#002970',
+        'light-cyan': '#E0F5FD',
+        'primary': '#00BAF2',
+        'on-primary': '#002970',
+        'primary-container': '#E0F5FD',
+        'on-primary-container': '#002970',
+        'secondary': '#002970',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EEF0FF',
+        'on-secondary-container': '#002970',
+        'surface': '#FFFFFF',
+        'surface-canvas': '#F7F9FC',
+        'surface-subtle': '#ECF1F6',
+        'on-surface': '#101010',
+        'on-surface-secondary': '#505050',
+        'on-surface-muted': '#707070',
+        'outline': '#DEDEDE',
+        'outline-strong': '#C2C7CC',
+        'success': '#16A36A',
+        'on-success': '#282828',
+        'success-container': '#E7F8F0',
+        'on-success-container': '#005232',
+        'warning': '#F5A623',
+        'on-warning': '#291800',
+        'warning-container': '#FFF7E6',
+        'on-warning-container': '#633F00',
+        'error': '#D94B4B',
+        'on-error': '#121212',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#8E121C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'figure': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'figure-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'figure-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-canvas text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[412px] mx-auto bg-surface-canvas flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-surface border-b border-outline px-lg py-md flex items-center gap-md sticky top-0 z-20">
+      <a href="../05-merchant-dashboard/MerchantDashboard.html" aria-label="Back to BizKavach Dashboard" class="w-10 h-10 rounded-full flex items-center justify-center text-secondary hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div class="flex-1">
+        <h1 class="font-headline text-title-lg text-secondary" data-design-text-token="title-lg">Add purchase bill</h1>
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Keep a record of your stock purchases.</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-lg flex flex-col gap-lg pb-32">
+
+      <!-- Camera / Upload Area -->
+      <section class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+        <div class="border-2 border-dashed border-primary/50 bg-primary-container/20 rounded-lg p-lg flex flex-col items-center text-center gap-sm">
+          <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">document_scanner</span>
+          </div>
+          <p class="font-title text-title-sm text-secondary" data-design-text-token="title-sm">Photograph or upload supplier bill</p>
+          <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">
+            AI reads items and totals so you don&#39;t have to type everything.
+          </p>
+          <div class="w-full grid grid-cols-2 gap-sm pt-xs">
+            <button id="scan-btn" type="button" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-md rounded bg-primary text-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+              <span data-design-text-token="label-md">Scan bill</span>
+            </button>
+            <button id="upload-btn" type="button" class="inline-flex items-center justify-center gap-xs min-h-[48px] px-md rounded bg-surface text-secondary border border-outline-strong font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-md">Upload from gallery</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Processing State -->
+        <div class="bg-surface-canvas rounded-lg border border-outline p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span id="processing-title" class="font-title text-title-sm text-secondary" data-design-text-token="title-sm">Bill processed — ready for your check</span>
+            <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">AI draft</span>
+          </div>
+          <div class="grid grid-cols-3 gap-xs">
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] text-on-success-container" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Reading document</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] text-on-success-container" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Extracting items</span>
+            </div>
+            <div class="flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px] text-on-success-container" aria-hidden="true">check_circle</span>
+              <span class="font-label text-label-sm text-on-surface-secondary" data-design-text-token="label-sm">Organizing details</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Original Evidence Preview (Always Visible) -->
+      <section class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">receipt_long</span>
+            <h2 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Original bill evidence</h2>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-surface-subtle text-on-surface-secondary font-label text-label-sm" data-design-text-token="label-sm">Uploaded photo</span>
+        </div>
+        <div class="rounded-lg border border-outline overflow-hidden bg-surface-canvas">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBC2y-HQS3Q5Ab-HW-ztuuD9bn9zIh6hy2LN3jYLWgFaxKezYuuKDYdtr2YOCIed_yZ1zpoZkuwIczhHd8sLA5TQroKj1M6k_QT_-72TKB3y3GrbwYEAlg2byhu8wrZk3kly0mYbfL7NRDt08vhZPi80OGwvHiA3v2S7VKUnTVzxfns_eXDQnBzgTt5gi29s2_T9wNtksOmwlsYTdkvvLTSDT8v5PR_ZE5tFjLw9yXCetRJYGAfCqZDCvwC0GA" alt="Original uploaded purchase bill from ABC Wholesale dated 12 Dec 2026" class="w-full h-48 object-cover" data-stitch-original-src="350040e6ece33109===../../images/bill_abc_wholesale.jpg">
+        </div>
+      </section>
+
+      <!-- AI-Extracted Editable Details -->
+      <section class="bg-surface rounded-lg border border-outline p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-secondary" data-design-text-token="title-md">Extracted purchase details</h2>
+            <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Unverified</span>
+          </div>
+          <p class="font-body text-body-sm text-on-warning-container bg-warning-container/60 px-md py-sm rounded" data-design-text-token="body-sm">
+            Please check the extracted details before saving.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface-secondary" data-design-text-token="label-md">Supplier</span>
+            <input type="text" value="ABC Wholesale" class="w-full min-h-[48px] px-md rounded bg-surface border border-outline-strong text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface-secondary" data-design-text-token="label-md">Bill date</span>
+            <input type="text" value="12 Dec 2026" class="w-full min-h-[48px] px-md rounded bg-surface border border-outline-strong text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface-secondary" data-design-text-token="label-md">Item name</span>
+            <input type="text" value="Rice bags" class="w-full min-h-[48px] px-md rounded bg-surface border border-outline-strong text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+          </label>
+
+          <div class="grid grid-cols-2 gap-md">
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface-secondary" data-design-text-token="label-md">Quantity</span>
+              <input id="qty-input" type="number" value="20" class="w-full min-h-[48px] px-md rounded bg-surface border border-outline-strong text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-surface-secondary" data-design-text-token="label-md">Unit price (₹)</span>
+              <input id="price-input" type="number" value="1200" class="w-full min-h-[48px] px-md rounded bg-surface border border-outline-strong text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-on-surface-secondary" data-design-text-token="label-md">Total</span>
+            <input id="total-input" type="text" value="₹24,000" class="w-full min-h-[48px] px-md rounded bg-surface-canvas border border-outline-strong font-title text-title-md text-secondary tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+          </label>
+        </div>
+
+        <!-- Saved confirmation -->
+        <div id="bill-saved-msg" hidden class="bg-success-container border border-success rounded-lg p-md flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-on-success-container" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-md text-on-success-container" data-design-text-token="label-md">Bill confirmed and saved to My Stock Records.</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Actions -->
+    <div class="bg-surface border-t border-outline p-lg sticky bottom-0 z-20 flex flex-col gap-sm">
+      <button id="confirm-bill-btn" type="button" class="w-full inline-flex items-center justify-center min-h-[48px] px-xl rounded bg-primary text-on-primary font-label text-label-lg">
+        <span data-design-text-token="label-lg">Confirm and save bill</span>
+      </button>
+      <a href="../07-inventory-records/InventoryRecords.html" class="w-full inline-flex items-center justify-center min-h-[44px] px-xl rounded bg-surface text-secondary border border-outline-strong font-label text-label-md">
+        <span data-design-text-token="label-md">Scan another bill</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var qty = document.getElementById('qty-input');
+      var price = document.getElementById('price-input');
+      var total = document.getElementById('total-input');
+      function recalc() {
+        var q = parseInt(qty.value || '0', 10);
+        var p = parseInt(price.value || '0', 10);
+        total.value = '₹' + (q * p).toLocaleString('en-IN');
+      }
+      qty.addEventListener('input', recalc);
+      price.addEventListener('input', recalc);
+
+      document.getElementById('confirm-bill-btn').addEventListener('click', function () {
+        document.getElementById('bill-saved-msg').hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>
